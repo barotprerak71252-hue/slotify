@@ -36,7 +36,7 @@ exports.createSlot = (req, res) => {
         date,
         time,
         duration,
-        isBooked
+        isBooked: isBooked ?? false
     };
 
     slots.push(newSlot);
