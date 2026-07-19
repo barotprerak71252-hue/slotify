@@ -21,7 +21,7 @@ exports.getSlotById = (req, res) => {
 
 exports.createSlot = (req, res) => {
 
-    const { date, time, duration, isBooked } = req.body;
+    const { date, time, duration, isBooked } = req.body || {};
 
     if (!date || !time || !duration) {
 
