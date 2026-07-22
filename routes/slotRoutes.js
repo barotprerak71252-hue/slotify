@@ -2,14 +2,16 @@ const express = require("express");
 
 const router = express.Router();
 
-const controller = require("../controllers/slotController");
+const slotController = require("../controllers/slotController");
 
-router.get("/", controller.getSlots);
+router.get("/", slotController.getAllSlots);
 
-router.get("/:id", controller.getSlotById);
+router.get("/:id", slotController.getSlotById);
 
-router.post("/", controller.createSlot);
+router.post("/", slotController.createSlot);
 
-router.delete("/:id", controller.deleteSlot);
+router.put("/:id", slotController.updateSlot);
+
+router.delete("/:id", slotController.deleteSlot);
 
 module.exports = router;
