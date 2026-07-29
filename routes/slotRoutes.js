@@ -1,3 +1,4 @@
+const authMiddleware = require("../middleware/authMiddleware");
 const express = require("express");
 
 const router = express.Router();
@@ -8,10 +9,10 @@ router.get("/", slotController.getAllSlots);
 
 router.get("/:id", slotController.getSlotById);
 
-router.post("/", slotController.createSlot);
+router.post("/", authMiddleware, slotController.createSlot);
 
-router.put("/:id", slotController.updateSlot);
+router.put("/:id", authMiddleware, slotController.updateSlot);
 
-router.delete("/:id", slotController.deleteSlot);
+router.delete("/:id", authMiddleware, slotController.deleteSlot);
 
 module.exports = router;

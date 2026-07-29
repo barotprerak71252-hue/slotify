@@ -1,45 +1,29 @@
 require("dotenv").config();
-
-
 const express = require("express");
-const connectDB = require("./config/db");
-
-
 const app = express();
 
+app.use(express.json());
 
+// Logger FIRST
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+});
+
+const authRoutes = require("./routes/authRoutes");
+app.use("/auth", authRoutes);
+
+const connectDB = require("./config/db");
 connectDB();
 
 const slotRoutes = require("./routes/slotRoutes");
-
-// Middleware
-app.use(express.json());
-
-// Logger Middleware
-app.use((req, res, next) => {
-
-    console.log(`${req.method} ${req.url}`);
-
-    next();
-
-});
-
-// Welcome Route
-app.get("/", (req, res) => {
-
-    res.json({
-        message: "Welcome to Slotify API"
-    });
-
-});
-
-// Slot Routes
 app.use("/slots", slotRoutes);
 
+app.get("/", (req, res) => {
+    res.json({ message: "Welcome to Slotify API" });
+});
+
 const PORT = 3000;
-
 app.listen(PORT, () => {
-
     console.log(`Server running on http://localhost:${PORT}`);
-
 });
