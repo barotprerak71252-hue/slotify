@@ -19,3 +19,9 @@ A REST API built with Node.js and Express.
 ```bash
 npm install
 node index.js
+
+## API endpoints
+
+POST /auth/register
+POST /auth/login
+GET /auth/profile
