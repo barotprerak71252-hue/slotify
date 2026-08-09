@@ -15,4 +15,8 @@ router.put("/:id", authMiddleware, slotController.updateSlot);
 
 router.delete("/:id", authMiddleware, slotController.deleteSlot);
 
+router.post("/:id/book", authMiddleware, slotController.bookSlot);
+
+router.post("/:id/cancel", authMiddleware, slotController.cancelSlot);
+
 module.exports = router;

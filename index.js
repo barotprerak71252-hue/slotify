@@ -23,7 +23,11 @@ app.get("/", (req, res) => {
     res.json({ message: "Welcome to Slotify API" });
 });
 
+const bookingRoutes = require("./routes/bookingRoutes");
+app.use("/bookings", bookingRoutes);
+
 const PORT = 3000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
+

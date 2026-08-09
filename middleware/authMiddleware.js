@@ -1,6 +1,7 @@
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
-const authMiddleware = (req, res, next) => {
+const protect = async(req, res, next) => {
   try {
     // Get Authorization header
     const authHeader = req.headers.authorization;
@@ -18,8 +19,17 @@ const authMiddleware = (req, res, next) => {
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    const user = await User.findById(decoded.id).select("-password");
+
+    if(!user){
+      return res.status(401).json({
+        message: "User not found. Token invalid.",
+      });
+    }
+    
+
     // Save user data in request
-    req.user = decoded;
+    req.user = user;
 
     // Continue to next middleware/route
     next();
@@ -31,4 +41,4 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-module.exports = authMiddleware;
+module.exports = protect;
