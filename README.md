@@ -4,6 +4,9 @@ Slotify is a REST API for booking time slots. Users can register, log in, browse
 
 Repository: [barotprerak71252-hue/slotify](https://github.com/barotprerak71252-hue/slotify)
 
+
+**Live API:** https://slotify-u619.onrender.com
+
 ## Features
 
 - User registration and login with hashed passwords (bcrypt)
@@ -363,3 +366,6 @@ Return all slots booked by the currently logged-in user.
 ## License
 
 This project was built as a learning project and is provided as-is.
+
+
+**Live API:** https://slotify-u619.onrender.com
